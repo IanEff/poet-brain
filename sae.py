@@ -1,3 +1,5 @@
+import html
+
 import torch
 from sae_lens import SAE
 from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer
@@ -36,3 +38,15 @@ for f, v in zip(best.indices, best.values):
     print(int(f), round(float(v), 1), repr(toks[pos]))
 
 print(toks[84:87])
+
+f = 6694  # (by neuronopedia, "coldness and emotional detachment")
+vals = feats[1:, f]  # one number per token, start token dropped
+vals = vals / vals.max()  # scake to 0..1 for opacity
+
+spans = []
+for i, v in zip(ids.input_ids[0][1:], vals):
+    word = html.escape(tok.decode([int(i)]))
+    spans.append(f'<span style="background: rgba(70,130,180,{float(v):.2f})">{word}</span>')
+
+page = '<pre style="font: 18px Georgia; white-space: pre-wrap">' + "".join(spans) + "</pre>"
+open("out/anxiety-6694.html", "w").write(page)
