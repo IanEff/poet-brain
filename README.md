@@ -49,6 +49,10 @@ First extraction downloads model + SAE weights and runs ~2.5 minutes on an M1 Ma
 | `star-chart.html` | Self-contained HTML5 Canvas explorer for inspecting individual hubs, stanzas, and all 207 poems. |
 | `glow-<poem>.png` | Single-poem trace over the dimmed brain map, lighting active hubs, stanza trajectory, and resonant sibling poems. |
 
+## Docs
+
+- [docs/pipeline.md](docs/pipeline.md) — stage-by-stage walkthrough of `src/poet_brain/`, exact cache shapes, and the layout/rendering seams to re-engineer.
+
 ## Checks
 
 ```bash
