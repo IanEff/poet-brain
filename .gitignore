@@ -218,3 +218,6 @@ __marimo__/
 # poet-brain: checkpoints, SAE weights, activations
 runs/
 out/
+
+# Lauren's poems: private, never committed
+/data/poems/
